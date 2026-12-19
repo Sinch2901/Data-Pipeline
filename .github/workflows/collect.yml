@@ -1,0 +1,33 @@
+name: collect
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to collect"
+        default: "5"
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Collect
+        run: |
+          sed -i 's/^HOST = .*/HOST = "stream.binance.us:9443"/' collector.py
+          timeout -s INT $(( ${{ inputs.minutes }} * 60 )) python collector.py || true
+      - name: Report and queries
+        run: |
+          python process.py | tee report.txt
+          python query.py | tee -a report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data-${{ github.run_id }}
+          path: |
+            data/raw
+            report.txt
+          retention-days: 30
