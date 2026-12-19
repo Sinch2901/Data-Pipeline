@@ -5,7 +5,7 @@ A Python pipeline for market tick data. It collects trades and best bid/ask quot
 ## What it does
 
 1. **Collect** (collector.py): async websocket client that stamps every message with the local receive time, buffers rows, and writes a new Parquet file every 30 seconds. It reconnects with backoff and logs each disconnect, so gaps in the data can be identified later.
-2. **Store** (common.py): Parquet with zstd compression, partitioned as `date=/hour=/symbol=`. Each flush writes new files and never appends, so a crash cannot corrupt earlier data.
+2. **Store** (common.py): Parquet with zstd compression, partitioned as date=/hour=/symbol=. Each flush writes new files and never appends, so a crash cannot corrupt earlier data.
 3. **Clean and align** (process.py):
    - removes duplicate trades, zero or negative prices and quantities, crossed quotes, and price spikes
    - joins each trade to the last quote that arrived before it (as-of join)
@@ -25,7 +25,7 @@ python process.py    # clean, align, quality report
 python query.py      # DuckDB queries
 ```
 
-For live data: `python collector.py` (stop with Ctrl+C; remaining data is flushed on exit).
+For live data: python collector.py (stop with Ctrl+C; remaining data is flushed on exit).
 
 ## Design decisions
 
