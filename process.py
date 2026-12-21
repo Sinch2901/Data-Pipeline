@@ -16,7 +16,7 @@ def clean_trades(lf: pl.LazyFrame) -> pl.LazyFrame:
         .unique(subset=["symbol", "trade_id"], keep="first", maintain_order=True)
         .sort(["symbol", "exch_ts"])
         # bad ticks: price >2% away from centred rolling median of 101 trades
-        .with_columns(med=pl.col("price").rolling_median(101, center=True).over("symbol")
+        .with_columns(med=pl.col("price").rolling_median(101, center=True, min_samples=1).over("symbol")
                       .fill_null(pl.col("price")))
         .filter((pl.col("price") / pl.col("med") - 1).abs() < 0.02)
         .with_columns(
