@@ -53,6 +53,6 @@ The cleaning logic was tested on synthetic data with injected duplicates, a +50%
 
 - Only top-of-book quotes are collected, not the full order book.
 - No automated compaction of small Parquet files.
-- No unit test suite yet (the synthetic-data check is manual).
+- Unit tests cover the cleaning and alignment logic (run automatically in CI); there are no tests for the live collector.
 - Trade side is inferred from quotes and compared against the exchange flag; no further classification is attempted.
 - Planned: depth stream with sequence-gap detection, compaction job, automated tests with CI.
