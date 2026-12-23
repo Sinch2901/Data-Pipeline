@@ -41,11 +41,13 @@ The cleaning logic was tested on synthetic data with injected duplicates, a +50%
 
 | Metric | Value |
 |---|---|
-| Rows collected | _to be added_ |
-| Collection period | _to be added_ |
-| Latency p50 / p99 | _to be added_ |
-| Rows dropped by cleaning | _to be added_ |
-| Disconnects | _to be added_ |
+| Source | Binance.US websocket (BTCUSDT, ETHUSDT), collected on GitHub Actions |
+| Collection period | One 300-minute session |
+| Rows collected | 20,470 trades, 410,772 quotes |
+| Latency p50 / p99 | 52.0 ms / 61.6 ms (receive time minus exchange time, includes clock offset) |
+| Rows dropped by cleaning | 0 (real data was already clean) |
+| Trade-side agreement | 60.2% (quote test vs exchange flag) |
+| Disconnects | Not measured in this run |
 
 ## Limitations and next steps
 
